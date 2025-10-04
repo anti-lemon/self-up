@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cms.mapper.salary.SalaryMapper">
+	
+	<select id="select"
+		parameterType="com.cms.entity.salary.SalaryBean"
+		resultType="com.cms.entity.salary.SalaryBean">
+		SELECT
+		T1.employeeId,
+  		T1.salaryMonth,
+  		T1.salary,
+  		T1.workhours,
+		T1.disabledGeneration,
+		T1.cost,
+		T1.actualSalary,
+		T2.name
+		FROM
+		cms_salary_detail T1
+		left join cms_employee T2 on T1.employeeId = T2.employeeId
+		                              
+		<where>
+			<if test="employeeId != null">
+				and employeeId = #{employeeId}
+			</if>
+			<if test="salaryMonth != null">
+				and salaryMonth =#{salaryMonth}
+			</if>
+		</where>
+		order by T1.employeeId asc, T1.salaryMonth desc
+	</select>
+
+</mapper>
